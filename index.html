@@ -259,10 +259,10 @@
       }
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const tripKey = (params.get("trip") || "nevado").toLowerCase();
-    const convo = CONVERSATIONS[tripKey] || CONVERSATIONS.nevado;
-
+const params = new URLSearchParams(window.location.search);
+const tripKey = (params.get("trip") || "").toLowerCase();
+const convo = CONVERSATIONS[tripKey] || Object.values(CONVERSATIONS)[0];
+    
     document.title = convo.title;
     const chatArea = document.getElementById("chat-area");
 
